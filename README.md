@@ -908,6 +908,93 @@ Le fichier SQLite `database/properties.db` contient les données de démonstrati
 
 ---
 
+### 3.5 Fiabilité et sécurité
+
+Renforcement des instructions système pour limiter les réponses inventées.
+
+Ajout d'un garde-fou Python déterministe pour détecter les demandes de visite non prises en charge.
+
+L'agent ne doit pas prétendre :
+- Envoyer des e-mails.
+- Contacter des clients ou des conseillers.
+- Enregistrer des coordonnées.
+- Créer ou confirmer des rendez-vous.
+
+Tant que les intégrations nécessaires ne sont pas développées, ces opérations restent indisponibles.
+
+## 4. Tests réalisés
+
+| Scénario | Résultat |
+|---|---|
+| Recherche d'un F3 à Mermoz sous 400 000 FCFA | Réussi |
+| Recherche sans résultat | Réussi |
+| Consultation du bien numéro 1 | Réussi |
+| Consultation d'un identifiant inexistant | Réussi |
+| Conservation du contexte conversationnel | Réussi |
+| Blocage d'une demande de visite | Réussi |
+| Consultation d'un bien après activation du garde-fou | Réussi |
+
+## 5. Historique de développement
+
+### Exercice 1 — Agent immobilier initial
+
+**Statut : réalisé**
+
+- Création de la base SQLite.
+- Initialisation de 30 biens fictifs.
+- Développement des fonctions de recherche et de détail.
+- Intégration de Gemini avec Pydantic AI.
+- Mise en place de l'agent conversationnel.
+- Ajout de l'historique des échanges.
+- Intégration de Logfire.
+
+### Renforcement des garde-fous
+
+**Statut : réalisé**
+
+- Amélioration du System Prompt.
+- Détection des demandes de visite non prises en charge.
+- Blocage déterministe avant l'appel au modèle.
+- Vérification du fonctionnement des outils après ajout du garde-fou.
+
+## 6. Architecture actuelle
+
+Utilisateur
+    |
+    v
+Interface terminal
+    |
+    v
+Agent Pydantic AI
+    |
+    +------> Google Gemini
+    |
+    +------> rechercher_biens
+    |
+    +------> detail_bien
+                 |
+                 v
+            Base SQLite
+
+Logfire assure le suivi des exécutions et des appels aux outils.
+
+## 7. Prochaines étapes
+
+- Classification des intentions utilisateur.
+- Développement du serveur MCP immobilier.
+- Connexion de l'agent au serveur MCP.
+- Intégration de Google Calendar.
+- Mise en place d'une validation humaine avant les actions sensibles.
+- Intégration de Gmail.
+- Automatisation progressive du traitement des demandes.
+- Évaluation de l'agent sur un ensemble de scénarios représentatifs.
+
+## 8. État du projet
+
+Le projet dispose actuellement d'un agent conversationnel fonctionnel, capable de rechercher des biens et de consulter leurs informations depuis une base SQLite.
+
+Les intégrations Gmail, Google Calendar et MCP restent à développer.
+
 ## 14. État d'avancement du projet
 
 ### Fonctionnalités réalisées
