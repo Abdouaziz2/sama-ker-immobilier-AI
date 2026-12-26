@@ -46,8 +46,23 @@ def classifier_intention(message: str) -> str:
         "je recherche",
         "trouve-moi",
         "trouve moi",
+        "je voudrais connaitre les logements",
+        "je voudrais connaitre les biens",
+        "je voudrais connaitre les appartements",
+        "je voudrais connaitre les maisons",
+        "logements disponibles",
+        "logement disponible",
         "biens disponibles",
         "appartements disponibles",
+        "maisons disponibles",
+        "villas disponibles",
+        "terrains disponibles",
+        "studios disponibles",
+        "annonces immobilieres",
+        "offres immobilieres",
+        "quels appartements",
+        "quelles maisons",
+        "quels logements",
     ]
 
     if any(mot in texte for mot in mots_recherche):

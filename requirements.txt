@@ -4,3 +4,4 @@ logfire
 protobuf
 google-auth-oauthlib
 google-api-python-client
+tzdata==2026.6
