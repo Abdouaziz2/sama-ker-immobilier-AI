@@ -1,3 +1,6 @@
 
 pydantic-ai
 logfire
+protobuf
+google-auth-oauthlib
+google-api-python-client

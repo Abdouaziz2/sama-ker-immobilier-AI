@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 .logfire/
+# Google OAuth
+secrets/
+token.json
